@@ -1,0 +1,44 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8">
+<title>MAZUT-CAT | Оператор v2.0</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<style>
+body{margin:0;font-family:system-ui;display:flex;height:100vh;background:#0f172a;color:#e2e8f0}
+#map{flex:3}#panel{flex:1;padding:16px;background:#1e293b;border-left:1px solid #334155;overflow-y:auto}
+.stat{background:#0f172a;padding:10px;margin:8px 0;border-radius:6px;font-size:13px}
+.stat h4{margin:0 0 4px;color:#94a3b8;font-size:11px;text-transform:uppercase}
+.btn{background:#2563eb;color:#fff;border:none;padding:8px 12px;margin:4px;border-radius:4px;cursor:pointer}
+.btn:hover{background:#1d4ed8}.btn-red{background:#dc2626}
+#log{font-family:monospace;font-size:11px;color:#a5b4fc;height:120px;overflow-y:auto;margin-top:8px}
+</style></head><body>
+<div id="map"></div><div id="panel">
+<h2 style="margin:0 0 12px">🤖 MAZUT-CAT</h2>
+<div class="stat"><h4>Статус</h4><div id="status">⏳ Ожидание</div></div>
+<div class="stat"><h4>Батарея / Бак / Тилт</h4><div id="batt">🔋 100%</div><div id="tank">🛢️ 0%</div><div id="tilt">📐 0°</div></div>
+<div class="stat"><h4>Датчики нефти</h4><div id="sensors">УФ: -- | Ёмкость: --</div></div>
+<button class="btn" onclick="start()">🚀 Старт</button>
+<button class="btn" onclick="drawZone()">📐 Зона</button>
+<button class="btn btn-red" onclick="stop()">🛑 Стоп</button>
+<div id="log"></div></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const map=L.map('map').setView([44.1,39.09],14);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
+let drone=L.marker([44.1,39.09]).addTo(map), zone=null;
+function start(){document.getElementById('status').textContent='🟢 СБОР';simulate()}
+function stop(){document.getElementById('status').textContent='⛔ СТОП';clearInterval(window.sim)}
+function drawZone(){if(zone)map.removeLayer(zone);zone=L.polygon([[44.102,39.092],[44.106,39.092],[44.104,39.096],[44.101,39.095]],{color:'#22c55e'}).addTo(map);map.fitBounds(zone.getBounds());log("📐 Зона загружена")}
+function simulate(){
+  window.sim=setInterval(()=>{
+    let lat=44.1+Math.sin(Date.now()/6000)*0.003, lon=39.09+Math.cos(Date.now()/6000)*0.003;
+    drone.setLatLng([lat,lon]);
+    let tank=Math.min(95,Math.floor(Date.now()/70000)), batt=Math.max(15,100-Math.floor(Date.now()/120000));
+    let uv=Math.floor(Math.random()*800), cap=Math.floor(Math.random()*200);
+    document.getElementById('batt').textContent=`🔋 ${batt}%`;
+    document.getElementById('tank').textContent=`🛢️ ${tank}%`;
+    document.getElementById('tilt').textContent=`📐 ${(Math.random()*4).toFixed(1)}°`;
+    document.getElementById('sensors').textContent=`УФ: ${uv} | Ёмк: ${cap}`;
+    log(`[${new Date().toLocaleTimeString()}] Тилт/Бак/Датчики обновлены`)
+  },1000)
+}
+function log(t){const d=document.getElementById('log');d.innerHTML=`<div>${t}</div>`+d.innerHTML}
+</script></body></html>
