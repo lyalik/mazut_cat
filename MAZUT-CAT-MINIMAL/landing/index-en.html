@@ -701,6 +701,87 @@
             margin: 0;
         }
 
+        /* Waste Collection Section */
+        .waste {
+            padding: 100px 0;
+            background: var(--white);
+        }
+
+        .waste-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .waste-text h2 {
+            font-size: 42px;
+            font-weight: 800;
+            color: var(--dark);
+            margin-bottom: 20px;
+            line-height: 1.1;
+        }
+
+        .waste-text p {
+            font-size: 18px;
+            color: var(--text-light);
+            margin-bottom: 30px;
+            line-height: 1.7;
+        }
+
+        .waste-features {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+
+        .waste-features li {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 20px;
+            color: var(--dark);
+            font-size: 16px;
+        }
+
+        .waste-features li::before {
+            content: '♻️';
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+
+        .waste-visual {
+            background: linear-gradient(135deg, var(--light), var(--white));
+            border-radius: 30px;
+            padding: 40px;
+            border: 2px solid rgba(14, 165, 233, 0.1);
+        }
+
+        .waste-cards {
+            display: grid;
+            gap: 20px;
+        }
+
+        .waste-card {
+            background: var(--white);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            border-left: 4px solid var(--primary);
+        }
+
+        .waste-card h4 {
+            color: var(--dark);
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .waste-card p {
+            color: var(--text-light);
+            font-size: 14px;
+            margin: 0;
+        }
+
         /* Video Section */
         .video {
             padding: 100px 0;
@@ -1133,6 +1214,7 @@
             .solution-content,
             .device-content,
             .upgrade-content,
+            .waste-content,
             .contact-content {
                 grid-template-columns: 1fr;
                 gap: 40px;
@@ -1204,7 +1286,8 @@
 
             .problem-grid,
             .support-grid,
-            .upgrade-stages {
+            .upgrade-stages,
+            .waste-cards {
                 grid-template-columns: 1fr;
                 gap: 20px;
             }
@@ -1290,7 +1373,8 @@
 
             .problem-card,
             .support-card,
-            .upgrade-stage {
+            .upgrade-stage,
+            .waste-card {
                 padding: 20px;
             }
 
@@ -1326,6 +1410,7 @@
                         <li><a href="#solution">Solution</a></li>
                         <li><a href="#device">Equipment</a></li>
                         <li><a href="#upgrade">Upgrade</a></li>
+                        <li><a href="#waste">Waste Collection</a></li>
                         <li><a href="#comparison">Comparison</a></li>
                         <li><a href="#video">Video</a></li>
                         <li><a href="#contact">Contact</a></li>
@@ -1693,6 +1778,52 @@
                         <div class="upgrade-stage">
                             <h4>🤖 Stage 3: Fully Autonomous</h4>
                             <p>AI oil recognition, automatic detection and collection. Solar panels for unlimited autonomy.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Waste Collection Section -->
+    <section class="waste" id="waste">
+        <div class="container">
+            <div class="waste-content">
+                <div class="waste-text">
+                    <h2>Waste Collection Upgrade</h2>
+                    <p>MAZUT-CAT can be upgraded for automatic floating waste collection on water without operator involvement. This is a realistic and technically feasible solution based on the existing platform.</p>
+                    
+                    <ul class="waste-features">
+                        <li>Replace oleophilic skimmer with mesh waste collector</li>
+                        <li>AI recognition of waste types (plastic, glass, metal, organic)</li>
+                        <li>Autonomous navigation in designated zone with GPS/GLONASS</li>
+                        <li>Automatic fill detection and return to base</li>
+                        <li>Waste separation and sorting system</li>
+                        <li>24/7 fully autonomous operation</li>
+                    </ul>
+                    
+                    <p style="font-size: 15px; color: var(--text-light); margin-top: 20px;">
+                        <strong>Implementation Reality:</strong> Similar solutions already exist (WasteShark, RanMarine). MAZUT-CAT's modular design allows quick skimmer replacement with waste collector. AI technologies for waste recognition are sufficiently developed. Estimated upgrade cost: 200-300 thousand rubles.
+                    </p>
+                </div>
+                
+                <div class="waste-visual">
+                    <div class="waste-cards">
+                        <div class="waste-card">
+                            <h4>🔧 Skimmer Replacement</h4>
+                            <p>Oleophilic drum replaced with mesh conveyor or basket for collecting large and medium waste.</p>
+                        </div>
+                        <div class="waste-card">
+                            <h4>🤖 AI Recognition</h4>
+                            <p>Camera with neural network determines waste type and decides to collect or ignore.</p>
+                        </div>
+                        <div class="waste-card">
+                            <h4>📍 Autonomous Navigation</h4>
+                            <p>GPS/GLONASS + IMU for precise route following and return to base.</p>
+                        </div>
+                        <div class="waste-card">
+                            <h4>⚡ Electric Drive</h4>
+                            <p>Quiet electric motors allow operation in beach areas without noise or emissions.</p>
                         </div>
                     </div>
                 </div>

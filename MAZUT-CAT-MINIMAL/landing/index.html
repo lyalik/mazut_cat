@@ -701,6 +701,87 @@
             margin: 0;
         }
 
+        /* Waste Collection Section */
+        .waste {
+            padding: 100px 0;
+            background: var(--white);
+        }
+
+        .waste-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .waste-text h2 {
+            font-size: 42px;
+            font-weight: 800;
+            color: var(--dark);
+            margin-bottom: 20px;
+            line-height: 1.1;
+        }
+
+        .waste-text p {
+            font-size: 18px;
+            color: var(--text-light);
+            margin-bottom: 30px;
+            line-height: 1.7;
+        }
+
+        .waste-features {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+
+        .waste-features li {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 20px;
+            color: var(--dark);
+            font-size: 16px;
+        }
+
+        .waste-features li::before {
+            content: '♻️';
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+
+        .waste-visual {
+            background: linear-gradient(135deg, var(--light), var(--white));
+            border-radius: 30px;
+            padding: 40px;
+            border: 2px solid rgba(14, 165, 233, 0.1);
+        }
+
+        .waste-cards {
+            display: grid;
+            gap: 20px;
+        }
+
+        .waste-card {
+            background: var(--white);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            border-left: 4px solid var(--primary);
+        }
+
+        .waste-card h4 {
+            color: var(--dark);
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .waste-card p {
+            color: var(--text-light);
+            font-size: 14px;
+            margin: 0;
+        }
+
         /* Video Section */
         .video {
             padding: 100px 0;
@@ -1133,6 +1214,7 @@
             .solution-content,
             .device-content,
             .upgrade-content,
+            .waste-content,
             .contact-content {
                 grid-template-columns: 1fr;
                 gap: 40px;
@@ -1204,7 +1286,8 @@
 
             .problem-grid,
             .support-grid,
-            .upgrade-stages {
+            .upgrade-stages,
+            .waste-cards {
                 grid-template-columns: 1fr;
                 gap: 20px;
             }
@@ -1290,7 +1373,8 @@
 
             .problem-card,
             .support-card,
-            .upgrade-stage {
+            .upgrade-stage,
+            .waste-card {
                 padding: 20px;
             }
 
@@ -1326,6 +1410,7 @@
                         <li><a href="#solution">Решение</a></li>
                         <li><a href="#device">Оборудование</a></li>
                         <li><a href="#upgrade">Модернизация</a></li>
+                        <li><a href="#waste">Сбор мусора</a></li>
                         <li><a href="#comparison">Сравнение</a></li>
                         <li><a href="#video">Видео</a></li>
                         <li><a href="#contact">Контакты</a></li>
@@ -1693,6 +1778,52 @@
                         <div class="upgrade-stage">
                             <h4>🤖 Этап 3: Полностью автономный</h4>
                             <p>ИИ-распознавание нефти, автоматическое обнаружение и сбор. Солнечные панели для неограниченной автономности.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Waste Collection Section -->
+    <section class="waste" id="waste">
+        <div class="container">
+            <div class="waste-content">
+                <div class="waste-text">
+                    <h2>Модернизация для сбора мусора</h2>
+                    <p>MAZUT-CAT можно модернизировать для автоматического сбора плавающего мусора на воде без участия оператора. Это реальное и технически выполнимое решение на основе существующей платформы.</p>
+                    
+                    <ul class="waste-features">
+                        <li>Замена олеофильного скиммера на сетчатый сборник мусора</li>
+                        <li>ИИ-распознавание типов мусора (пластик, стекло, металл, органика)</li>
+                        <li>Автономная навигация по заданной зоне с GPS/GLONASS</li>
+                        <li>Автоматическое определение заполнения и возврат на базу</li>
+                        <li>Система сепарации и сортировки собранного мусора</li>
+                        <li>Работа в полностью автономном режиме 24/7</li>
+                    </ul>
+                    
+                    <p style="font-size: 15px; color: var(--text-light); margin-top: 20px;">
+                        <strong>Реальность реализации:</strong> аналогичные решения уже существуют (WasteShark, RanMarine). Модульная конструкция MAZUT-CAT позволяет быструю замену скиммера на сборник мусора. Технологии ИИ для распознавания мусора достаточно развиты. Ориентировочная стоимость модернизации: 200-300 тысяч рублей.
+                    </p>
+                </div>
+                
+                <div class="waste-visual">
+                    <div class="waste-cards">
+                        <div class="waste-card">
+                            <h4>🔧 Замена скиммера</h4>
+                            <p>Олеофильный барабан заменяется на сетчатый конвейер или корзину для сбора крупного и среднего мусора.</p>
+                        </div>
+                        <div class="waste-card">
+                            <h4>🤖 ИИ-распознавание</h4>
+                            <p>Камера с нейросетью определяет тип мусора и принимает решение о сборе или игнорировании.</p>
+                        </div>
+                        <div class="waste-card">
+                            <h4>📍 Автономная навигация</h4>
+                            <p>GPS/GLONASS + IMU для точного следования по маршруту и возвращения на базу.</p>
+                        </div>
+                        <div class="waste-card">
+                            <h4>⚡ Электропривод</h4>
+                            <p>Тихие электромоторы позволяют работать в зоне пляжей без шума и выбросов.</p>
                         </div>
                     </div>
                 </div>
