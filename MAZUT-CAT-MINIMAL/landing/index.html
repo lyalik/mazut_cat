@@ -444,6 +444,120 @@
             margin: 0;
         }
 
+        /* Device Section */
+        .device {
+            padding: 100px 0;
+            background: var(--white);
+        }
+
+        .device-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: start;
+        }
+
+        .device-text h3 {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 20px;
+        }
+
+        .device-text p {
+            font-size: 16px;
+            color: var(--text);
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .device-specs {
+            background: var(--light);
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+
+        .device-specs h4 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 15px;
+        }
+
+        .spec-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .spec-row:last-child {
+            border-bottom: none;
+        }
+
+        .spec-label {
+            color: var(--text-light);
+            font-size: 14px;
+        }
+
+        .spec-value {
+            color: var(--text);
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .device-visual {
+            background: linear-gradient(135deg, var(--light) 0%, #e0f2fe 100%);
+            border-radius: 20px;
+            padding: 30px;
+            position: relative;
+        }
+
+        .device-image {
+            background: var(--dark-light);
+            border-radius: 15px;
+            padding: 40px;
+            text-align: center;
+            min-height: 300px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border: 2px dashed rgba(14, 165, 233, 0.3);
+        }
+
+        .device-image-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+        }
+
+        .device-image-text {
+            color: var(--text-light);
+            font-size: 14px;
+        }
+
+        .device-components {
+            margin-top: 20px;
+        }
+
+        .component-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .component-icon {
+            font-size: 24px;
+        }
+
+        .component-text {
+            color: var(--text);
+            font-size: 14px;
+        }
+
         /* Comparison Section */
         .comparison {
             padding: 100px 0;
@@ -490,6 +604,206 @@
             background: rgba(14, 165, 233, 0.1);
             font-weight: 600;
             color: var(--primary);
+        }
+
+        /* Video Section */
+        .video {
+            padding: 100px 0;
+            background: var(--dark);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .video::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="rgba(14,165,233,0.1)" stroke-width="0.5"/></svg>') repeat;
+            opacity: 0.5;
+        }
+
+        .video-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+        }
+
+        .video-placeholder {
+            background: var(--dark-light);
+            border-radius: 20px;
+            padding: 80px 40px;
+            border: 2px dashed rgba(255, 255, 255, 0.2);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .video-placeholder-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+        }
+
+        .video-placeholder h3 {
+            color: var(--white);
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .video-placeholder p {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 16px;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 100px 0;
+            background: var(--white);
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: start;
+        }
+
+        .contact-info h3 {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 20px;
+        }
+
+        .contact-info p {
+            color: var(--text-light);
+            margin-bottom: 30px;
+            line-height: 1.7;
+        }
+
+        .contact-details {
+            margin-bottom: 30px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .contact-item-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+
+        .contact-item-text {
+            color: var(--text);
+        }
+
+        .contact-item-text strong {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .social-link {
+            width: 50px;
+            height: 50px;
+            background: var(--light);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            text-decoration: none;
+            transition: transform 0.3s, background 0.3s;
+        }
+
+        .social-link:hover {
+            transform: translateY(-3px);
+            background: var(--primary);
+        }
+
+        .contact-form {
+            background: var(--light);
+            padding: 40px;
+            border-radius: 20px;
+        }
+
+        .contact-form h3 {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 8px;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+            font-size: 15px;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .form-submit {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--white);
+            padding: 15px 40px;
+            border: none;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .form-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(14, 165, 233, 0.3);
         }
 
         /* Support Section */
@@ -757,7 +1071,10 @@
                     <ul class="nav">
                         <li><a href="#problem">Проблема</a></li>
                         <li><a href="#solution">Решение</a></li>
+                        <li><a href="#device">Оборудование</a></li>
                         <li><a href="#comparison">Сравнение</a></li>
+                        <li><a href="#video">Видео</a></li>
+                        <li><a href="#contact">Контакты</a></li>
                         <li><a href="#support">Поддержать</a></li>
                     </ul>
                 </nav>
@@ -897,6 +1214,137 @@
         </div>
     </section>
 
+    <!-- Device Section -->
+    <section class="device" id="device">
+        <div class="container">
+            <div class="section-header">
+                <h2>Оборудование MAZUT-CAT Manual</h2>
+                <p>Подробное описание дистанционно управляемого катамарана-скиммера</p>
+            </div>
+            
+            <div class="device-content">
+                <div class="device-text">
+                    <h3>Что такое MAZUT-CAT?</h3>
+                    <p>MAZUT-CAT Manual — это дистанционно управляемый катамаран-скиммер для оперативной очистки прибрежных акваторий от нефтепродуктов. Это первый в России доступный роботизированный комплекс, предназначенный для малых портов и пляжей.</p>
+                    
+                    <h3>Для чего нужен?</h3>
+                    <p>Комплекс решает три ключевые задачи:</p>
+                    <ul style="list-style: none; padding: 0; margin-bottom: 20px;">
+                        <li style="padding: 10px 0; border-bottom: 1px solid rgba(0,0,0,0.05);">🚨 <strong>Ликвидация ЧС:</strong> оперативный сбор разливов мазута при авариях</li>
+                        <li style="padding: 10px 0; border-bottom: 1px solid rgba(0,0,0,0.05);">🏖️ <strong>Плановая очистка:</strong> регулярная чистка портовых акваторий и пляжей</li>
+                        <li style="padding: 10px 0;">🌍 <strong>Экологический мониторинг:</strong> оценка загрязнения прибрежных вод</li>
+                    </ul>
+                    
+                    <h3>Как это работает?</h3>
+                    <p>Оператор находится на берегу или пирсе и управляет катамараном с пульта дистанционного управления по радиоканалу 2.4 ГГц. Видеотрансляция с камеры FPV (5.8 ГГц) в реальном времени позволяет контролировать ситуацию. Катамаран подходит к пятну мазута, включает скиммер, который собирает нефтепродукты олеофильным барабаном. Скребок снимает мазут с барабана, он стекает в жёлоб, а насос перекачивает его в накопительные баки. При заполнении баков катамаран возвращается к пирсу для выгрузки.</p>
+                    
+                    <div class="device-specs">
+                        <h4>Технические характеристики</h4>
+                        <div class="spec-row">
+                            <span class="spec-label">Габариты (Д×Ш×В)</span>
+                            <span class="spec-value">2600×1810×600 мм</span>
+                        </div>
+                        <div class="spec-row">
+                            <span class="spec-label">Вес сухой</span>
+                            <span class="spec-value">~85 кг</span>
+                        </div>
+                        <div class="spec-row">
+                            <span class="spec-label">Вес рабочий</span>
+                            <span class="spec-value">~235 кг (с 150 л мазута)</span>
+                        </div>
+                        <div class="spec-row">
+                            <span class="spec-label">Грузоподъёмность</span>
+                            <span class="spec-value">200 кг</span>
+                        </div>
+                        <div class="spec-row">
+                            <span class="spec-label">Ёмкость баков</span>
+                            <span class="spec-value">2×100 л (рабочий объём 150 л)</span>
+                        </div>
+                        <div class="spec-row">
+                            <span class="spec-label">Скорость движения</span>
+                            <span class="spec-value">0.5-2.0 км/ч</span>
+                        </div>
+                        <div class="spec-row">
+                            <span class="spec-label">Производительность</span>
+                            <span class="spec-value">15-35 л/ч</span>
+                        </div>
+                        <div class="spec-row">
+                            <span class="spec-label">Автономность</span>
+                            <span class="spec-value">3-4 часа</span>
+                        </div>
+                        <div class="spec-row">
+                            <span class="spec-label">Дальность управления</span>
+                            <span class="spec-value">до 500 м</span>
+                        </div>
+                        <div class="spec-row">
+                            <span class="spec-label">Допустимое волнение</span>
+                            <span class="spec-value">до 0.5 м</span>
+                        </div>
+                        <div class="spec-row">
+                            <span class="spec-label">Ветер</span>
+                            <span class="spec-value">до 8 м/с</span>
+                        </div>
+                        <div class="spec-row">
+                            <span class="spec-label">Температура эксплуатации</span>
+                            <span class="spec-value">+5…+35°C</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="device-visual">
+                    <div class="device-image">
+                        <div class="device-image-icon">🚤</div>
+                        <div class="device-image-text">Место для фото/рендера прототипа</div>
+                    </div>
+                    
+                    <div class="device-components">
+                        <h4 style="font-size: 16px; font-weight: 700; color: var(--dark); margin-bottom: 15px;">Основные компоненты</h4>
+                        <div class="component-item">
+                            <span class="component-icon">🔧</span>
+                            <span class="component-text">2 герметичных понтона из стеклопластика с олеофобным покрытием</span>
+                        </div>
+                        <div class="component-item">
+                            <span class="component-icon">⚙️</span>
+                            <span class="component-text">2 электромотора 24В/40 lbs с ESC контроллерами</span>
+                        </div>
+                        <div class="component-item">
+                            <span class="component-icon">🥁</span>
+                            <span class="component-text">Олеофильный барабанный скиммер ⌀400×300 мм</span>
+                        </div>
+                        <div class="component-item">
+                            <span class="component-icon">🔋</span>
+                            <span class="component-text">АКБ LiFePO4 24В/50Ач с BMS системой</span>
+                        </div>
+                        <div class="component-item">
+                            <span class="component-icon">💧</span>
+                            <span class="component-text">2 алюминиевых бака по 100 л с поплавковыми датчиками</span>
+                        </div>
+                        <div class="component-item">
+                            <span class="component-icon">📡</span>
+                            <span class="component-text">Приёмник FlySky FS-iA6 (6 каналов, 2.4 ГГц)</span>
+                        </div>
+                        <div class="component-item">
+                            <span class="component-icon">🎥</span>
+                            <span class="component-text">Камера FPV 700TVL + передатчик 5.8 ГГц</span>
+                        </div>
+                        <div class="component-item">
+                            <span class="component-icon">🧠</span>
+                            <span class="component-text">Arduino Nano для распределения сигналов</span>
+                        </div>
+                        <div class="component-item">
+                            <span class="component-icon">🎮</span>
+                            <span class="component-text">Пульт ДУ FlySky FS-i6X с 6 каналами</span>
+                        </div>
+                        <div class="component-item">
+                            <span class="component-icon">🖥️</span>
+                            <span class="component-text">Видеоприёмник 5.8 ГГц + монитор для оператора</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- Comparison Section -->
     <section class="comparison" id="comparison">
         <div class="container">
@@ -956,6 +1404,103 @@
         </div>
     </section>
 
+    <!-- Video Section -->
+    <section class="video" id="video">
+        <div class="container">
+            <div class="section-header">
+                <h2 style="color: var(--white);">Видео-презентация</h2>
+                <p style="color: rgba(255, 255, 255, 0.7);">Посмотрите, как MAZUT-CAT работает в реальных условиях</p>
+            </div>
+            
+            <div class="video-content">
+                <div class="video-placeholder">
+                    <div class="video-placeholder-icon">🎬</div>
+                    <h3>Видео в разработке</h3>
+                    <p>Мы готовим видео-презентацию проекта. Скоро здесь появится демонстрация работы MAZUT-CAT.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h3>Свяжитесь с нами</h3>
+                    <p>Хотите узнать больше о проекте, стать партнёром или поддержать разработку? Свяжитесь с нами любым удобным способом.</p>
+                    
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <div class="contact-item-icon">📧</div>
+                            <div class="contact-item-text">
+                                <strong>Email</strong>
+                                info@mazutcat.ru
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-item-icon">📞</div>
+                            <div class="contact-item-text">
+                                <strong>Телефон</strong>
+                                +7 900 123-45-67
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-item-icon">📍</div>
+                            <div class="contact-item-text">
+                                <strong>Адрес</strong>
+                                г. Туапсе, Краснодарский край
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h4 style="font-size: 18px; font-weight: 700; color: var(--dark); margin-bottom: 15px;">Мы в социальных сетях</h4>
+                    <div class="social-links">
+                        <a href="#" class="social-link" title="Telegram">📱</a>
+                        <a href="#" class="social-link" title="VKontakte">💬</a>
+                        <a href="#" class="social-link" title="YouTube">📺</a>
+                        <a href="#" class="social-link" title="Instagram">📸</a>
+                    </div>
+                </div>
+                
+                <div class="contact-form">
+                    <h3>Напишите нам</h3>
+                    <form action="#" method="POST">
+                        <div class="form-group">
+                            <label for="name">Ваше имя</label>
+                            <input type="text" id="name" name="name" placeholder="Как вас зовут?" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" placeholder="your@email.com" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="type">Тип обращения</label>
+                            <select id="type" name="type">
+                                <option value="support">Поддержка проекта</option>
+                                <option value="partnership">Партнёрство</option>
+                                <option value="info">Информация о проекте</option>
+                                <option value="media">СМИ и интервью</option>
+                                <option value="other">Другое</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message">Сообщение</label>
+                            <textarea id="message" name="message" placeholder="Опишите ваш вопрос или предложение..." required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="form-submit">Отправить сообщение</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- Support Section -->
     <section class="support" id="support">
         <div class="container">
@@ -970,7 +1515,7 @@
                     <h3>Защитник природы</h3>
                     <p>Поддержите создание экологически чистого решения для очистки морей.</p>
                     <div class="support-amount">от 1 000 ₽</div>
-                    <a href="#" class="cta-button" style="font-size: 14px; padding: 10px 25px;">Поддержать</a>
+                    <a href="#" class="cta-button" style="font-size: 14px; padding: 10px 25px;">Поддержить</a>
                 </div>
                 
                 <div class="support-card">
@@ -987,6 +1532,31 @@
                     <p>Поддержите проект и защитите пляжи, которые приносят вам доход.</p>
                     <div class="support-amount">от 100 000 ₽</div>
                     <a href="#" class="cta-button" style="font-size: 14px; padding: 10px 25px;">Защитить пляжи</a>
+                </div>
+            </div>
+            
+            <!-- Payment Info -->
+            <div style="margin-top: 60px; background: var(--white); padding: 40px; border-radius: 20px; text-align: center;">
+                <h3 style="font-size: 24px; font-weight: 700; color: var(--dark); margin-bottom: 20px;">💳 Платёжная система</h3>
+                <p style="color: var(--text-light); margin-bottom: 30px; max-width: 600px; margin-left: auto; margin-right: auto;">
+                    Для приёма платежей мы используем Яндекс.Кассу — безопасную платёжную систему с поддержкой банковских карт, СБП и других методов оплаты.
+                </p>
+                <div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;">
+                    <div style="background: var(--light); padding: 20px; border-radius: 15px; text-align: center;">
+                        <div style="font-size: 32px; margin-bottom: 10px;">💳</div>
+                        <div style="font-weight: 600; color: var(--dark);">Банковские карты</div>
+                        <div style="font-size: 13px; color: var(--text-light);">Visa, MasterCard, МИР</div>
+                    </div>
+                    <div style="background: var(--light); padding: 20px; border-radius: 15px; text-align: center;">
+                        <div style="font-size: 32px; margin-bottom: 10px;">📱</div>
+                        <div style="font-weight: 600; color: var(--dark);">СБП</div>
+                        <div style="font-size: 13px; color: var(--text-light);">Система быстрых платежей</div>
+                    </div>
+                    <div style="background: var(--light); padding: 20px; border-radius: 15px; text-align: center;">
+                        <div style="font-size: 32px; margin-bottom: 10px;">🏦</div>
+                        <div style="font-weight: 600; color: var(--dark);">Банковский перевод</div>
+                        <div style="font-size: 13px; color: var(--text-light);">Для крупных сумм</div>
+                    </div>
                 </div>
             </div>
         </div>
