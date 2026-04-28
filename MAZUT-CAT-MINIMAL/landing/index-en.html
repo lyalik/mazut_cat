@@ -150,7 +150,7 @@
         }
 
         .logo {
-            font-size: 24px;
+            font-size: 16px;
             font-weight: 800;
             color: var(--white);
             text-decoration: none;
@@ -661,6 +661,13 @@
             border-radius: 20px;
             overflow: hidden;
             box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .comparison-table-wrapper {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            margin: 40px -20px;
+            padding: 0 20px;
         }
 
         .comparison-table th {
@@ -1335,6 +1342,11 @@
                 margin-left: 10px;
             }
 
+            .lang-switcher a {
+                padding: 4px 8px;
+                font-size: 12px;
+            }
+
             .cta-button {
                 display: none;
             }
@@ -1785,10 +1797,11 @@
                 <p>MAZUT-CAT outperforms traditional methods across all key parameters</p>
             </div>
             
-            <table class="comparison-table">
-                <thead>
-                    <tr>
-                        <th>Parameter</th>
+            <div class="comparison-table-wrapper">
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Parameter</th>
                         <th>Manual Collection</th>
                         <th class="highlight">MAZUT-CAT</th>
                         <th>Imported Analogues</th>
@@ -1833,6 +1846,7 @@
                     </tr>
                 </tbody>
             </table>
+            </div>
         </div>
     </section>
 
@@ -1973,13 +1987,7 @@
                         </div>
                     </div>
                     
-                    <h4 style="font-size: 18px; font-weight: 700; color: var(--dark); margin-bottom: 15px;">We on Social Media</h4>
-                    <div class="social-links">
-                        <a href="#" class="social-link" title="Telegram">📱</a>
-                        <a href="#" class="social-link" title="VKontakte">💬</a>
-                        <a href="#" class="social-link" title="YouTube">📺</a>
-                        <a href="#" class="social-link" title="Instagram">📸</a>
-                    </div>
+
                 </div>
                 
                 <div class="contact-form">
