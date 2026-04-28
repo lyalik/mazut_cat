@@ -835,6 +835,34 @@
             background: var(--primary);
         }
 
+        /* Language Switcher */
+        .lang-switcher {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin-left: 20px;
+        }
+
+        .lang-switcher a {
+            color: rgba(255, 255, 255, 0.5);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            padding: 5px 10px;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+
+        .lang-switcher a:hover,
+        .lang-switcher a.active {
+            color: var(--white);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .lang-switcher a.active {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+        }
+
         .contact-form {
             background: var(--light);
             padding: 40px;
@@ -1102,7 +1130,10 @@
         /* Responsive */
         @media (max-width: 968px) {
             .hero-content,
-            .solution-content {
+            .solution-content,
+            .device-content,
+            .upgrade-content,
+            .contact-content {
                 grid-template-columns: 1fr;
                 gap: 40px;
             }
@@ -1127,11 +1158,55 @@
             .nav {
                 display: none;
             }
+
+            .lang-switcher {
+                margin-left: 10px;
+            }
+
+            .cta-button {
+                display: none;
+            }
         }
 
         @media (max-width: 768px) {
+            .hero {
+                padding: 100px 0 60px;
+            }
+
+            .hero-text h1 {
+                font-size: 28px;
+            }
+
+            .hero-text p {
+                font-size: 16px;
+            }
+
             .hero-stats {
                 grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .hero-stat {
+                padding: 15px;
+            }
+
+            .hero-stat-value {
+                font-size: 28px;
+            }
+
+            .section-header h2 {
+                font-size: 28px;
+            }
+
+            .section-header p {
+                font-size: 16px;
+            }
+
+            .problem-grid,
+            .support-grid,
+            .upgrade-stages {
+                grid-template-columns: 1fr;
+                gap: 20px;
             }
 
             .comparison-table {
@@ -1140,15 +1215,98 @@
 
             .comparison-table th,
             .comparison-table td {
-                padding: 15px 10px;
+                padding: 12px 8px;
             }
 
-            .section-header h2 {
-                font-size: 32px;
+            .comparison-table th:first-child,
+            .comparison-table td:first-child {
+                position: sticky;
+                left: 0;
+                background: var(--dark);
+                z-index: 1;
+            }
+
+            .comparison-table td:first-child {
+                background: var(--white);
             }
 
             .cta h2 {
-                font-size: 32px;
+                font-size: 28px;
+            }
+
+            .cta p {
+                font-size: 16px;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .cta-button-primary,
+            .cta-button-secondary {
+                width: 100%;
+                text-align: center;
+            }
+
+            .contact-form {
+                padding: 25px;
+            }
+
+            .device-specs {
+                padding: 20px;
+            }
+
+            .spec-row {
+                flex-direction: column;
+                gap: 5px;
+            }
+
+            .upgrade-stage {
+                padding: 20px;
+            }
+
+            .upgrade-stage h4 {
+                font-size: 16px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 15px;
+            }
+
+            .hero-text h1 {
+                font-size: 24px;
+            }
+
+            .hero-stat-value {
+                font-size: 24px;
+            }
+
+            .section-header h2 {
+                font-size: 24px;
+            }
+
+            .problem-card,
+            .support-card,
+            .upgrade-stage {
+                padding: 20px;
+            }
+
+            .contact-form {
+                padding: 20px;
+            }
+
+            .form-group input,
+            .form-group textarea,
+            .form-group select {
+                padding: 10px 12px;
+            }
+
+            .lang-switcher a {
+                padding: 4px 8px;
+                font-size: 12px;
             }
         }
     </style>
@@ -1174,6 +1332,10 @@
                         <li><a href="#support">Support</a></li>
                     </ul>
                 </nav>
+                <div class="lang-switcher">
+                    <a href="index.html">RU</a>
+                    <a href="index-en.html" class="active">EN</a>
+                </div>
                 <a href="#support" class="cta-button">Support Project</a>
             </div>
         </div>
