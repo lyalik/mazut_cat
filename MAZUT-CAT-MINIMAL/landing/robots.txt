@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mazutcat.ru/sitemap.xml
+
+# Disallow specific files if needed
+# Disallow: /private/
