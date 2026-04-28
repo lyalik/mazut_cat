@@ -606,6 +606,101 @@
             color: var(--primary);
         }
 
+        /* Upgrade Section */
+        .upgrade {
+            padding: 100px 0;
+            background: linear-gradient(135deg, var(--dark) 0%, var(--dark-light) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .upgrade::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="2" fill="rgba(245,158,11,0.2)"/><circle cx="80" cy="80" r="2" fill="rgba(245,158,11,0.2)"/><circle cx="40" cy="60" r="1" fill="rgba(245,158,11,0.2)"/><circle cx="60" cy="40" r="1" fill="rgba(245,158,11,0.2)"/></svg>') repeat;
+            opacity: 0.5;
+        }
+
+        .upgrade-content {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .upgrade-text h2 {
+            font-size: 42px;
+            font-weight: 800;
+            color: var(--white);
+            margin-bottom: 20px;
+            line-height: 1.1;
+        }
+
+        .upgrade-text p {
+            font-size: 18px;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 30px;
+            line-height: 1.7;
+        }
+
+        .upgrade-list {
+            list-style: none;
+        }
+
+        .upgrade-list li {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 16px;
+        }
+
+        .upgrade-list li::before {
+            content: '🚀';
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+
+        .upgrade-visual {
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(251, 191, 36, 0.1));
+            border-radius: 30px;
+            padding: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .upgrade-stages {
+            display: grid;
+            gap: 20px;
+        }
+
+        .upgrade-stage {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 25px;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .upgrade-stage h4 {
+            color: var(--white);
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .upgrade-stage p {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 14px;
+            margin: 0;
+        }
+
         /* Video Section */
         .video {
             padding: 100px 0;
@@ -1072,13 +1167,13 @@
                         <li><a href="#problem">Проблема</a></li>
                         <li><a href="#solution">Решение</a></li>
                         <li><a href="#device">Оборудование</a></li>
+                        <li><a href="#upgrade">Модернизация</a></li>
                         <li><a href="#comparison">Сравнение</a></li>
                         <li><a href="#video">Видео</a></li>
                         <li><a href="#contact">Контакты</a></li>
                         <li><a href="#support">Поддержать</a></li>
                     </ul>
                 </nav>
-                <a href="#support" class="cta-button">Поддержать проект</a>
             </div>
         </div>
     </header>
@@ -1401,6 +1496,45 @@
                     </tr>
                 </tbody>
             </table>
+        </div>
+    </section>
+
+    <!-- Upgrade Section -->
+    <section class="upgrade" id="upgrade">
+        <div class="container">
+            <div class="upgrade-content">
+                <div class="upgrade-text">
+                    <h2>Модернизация до автономного режима</h2>
+                    <p>MAZUT-CAT Manual разработан с учётом поэтапной модернизации до полностью автономного режима работы. Проект предусматривает места и разъёмы для установки дополнительных модулей.</p>
+                    
+                    <ul class="upgrade-list">
+                        <li>GPS/ГЛОНАСС приёмник для автономной навигации</li>
+                        <li>IMU (инерциальный измерительный модуль) для стабилизации</li>
+                        <li>Ультрафиолетовый датчик нефти для детекции загрязнений</li>
+                        <li>Диэлектрический зонд для измерения концентрации нефти</li>
+                        <li>Камера с ИИ-распознаванием для автоматического обнаружения</li>
+                        <li>4G/LTE модем для удалённого управления из любой точки</li>
+                        <li>Солнечные панели для продления автономности</li>
+                    </ul>
+                </div>
+                
+                <div class="upgrade-visual">
+                    <div class="upgrade-stages">
+                        <div class="upgrade-stage">
+                            <h4>📡 Этап 1: Дистанционное управление</h4>
+                            <p>Оператор управляет с берега через радиоканал 2.4 ГГц с видеотрансляцией 5.8 ГГц. Дальность до 500 м.</p>
+                        </div>
+                        <div class="upgrade-stage">
+                            <h4>📍 Этап 2: Полуавтономный режим</h4>
+                            <p>Добавление GPS/ГЛОНАСС и IMU для автоматического следования по маршруту. Оператор контролирует через 4G/LTE.</p>
+                        </div>
+                        <div class="upgrade-stage">
+                            <h4>🤖 Этап 3: Полностью автономный</h4>
+                            <p>ИИ-распознавание нефти, автоматическое обнаружение и сбор. Солнечные панели для неограниченной автономности.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
     </section>
 
