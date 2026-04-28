@@ -1,44 +1,144 @@
-<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8">
-<title>MAZUT-CAT | Оператор v2.0</title>
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
-<style>
-body{margin:0;font-family:system-ui;display:flex;height:100vh;background:#0f172a;color:#e2e8f0}
-#map{flex:3}#panel{flex:1;padding:16px;background:#1e293b;border-left:1px solid #334155;overflow-y:auto}
-.stat{background:#0f172a;padding:10px;margin:8px 0;border-radius:6px;font-size:13px}
-.stat h4{margin:0 0 4px;color:#94a3b8;font-size:11px;text-transform:uppercase}
-.btn{background:#2563eb;color:#fff;border:none;padding:8px 12px;margin:4px;border-radius:4px;cursor:pointer}
-.btn:hover{background:#1d4ed8}.btn-red{background:#dc2626}
-#log{font-family:monospace;font-size:11px;color:#a5b4fc;height:120px;overflow-y:auto;margin-top:8px}
-</style></head><body>
-<div id="map"></div><div id="panel">
-<h2 style="margin:0 0 12px">🤖 MAZUT-CAT</h2>
-<div class="stat"><h4>Статус</h4><div id="status">⏳ Ожидание</div></div>
-<div class="stat"><h4>Батарея / Бак / Тилт</h4><div id="batt">🔋 100%</div><div id="tank">🛢️ 0%</div><div id="tilt">📐 0°</div></div>
-<div class="stat"><h4>Датчики нефти</h4><div id="sensors">УФ: -- | Ёмкость: --</div></div>
-<button class="btn" onclick="start()">🚀 Старт</button>
-<button class="btn" onclick="drawZone()">📐 Зона</button>
-<button class="btn btn-red" onclick="stop()">🛑 Стоп</button>
-<div id="log"></div></div>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script>
-const map=L.map('map').setView([44.1,39.09],14);
-L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
-let drone=L.marker([44.1,39.09]).addTo(map), zone=null;
-function start(){document.getElementById('status').textContent='🟢 СБОР';simulate()}
-function stop(){document.getElementById('status').textContent='⛔ СТОП';clearInterval(window.sim)}
-function drawZone(){if(zone)map.removeLayer(zone);zone=L.polygon([[44.102,39.092],[44.106,39.092],[44.104,39.096],[44.101,39.095]],{color:'#22c55e'}).addTo(map);map.fitBounds(zone.getBounds());log("📐 Зона загружена")}
-function simulate(){
-  window.sim=setInterval(()=>{
-    let lat=44.1+Math.sin(Date.now()/6000)*0.003, lon=39.09+Math.cos(Date.now()/6000)*0.003;
-    drone.setLatLng([lat,lon]);
-    let tank=Math.min(95,Math.floor(Date.now()/70000)), batt=Math.max(15,100-Math.floor(Date.now()/120000));
-    let uv=Math.floor(Math.random()*800), cap=Math.floor(Math.random()*200);
-    document.getElementById('batt').textContent=`🔋 ${batt}%`;
-    document.getElementById('tank').textContent=`🛢️ ${tank}%`;
-    document.getElementById('tilt').textContent=`📐 ${(Math.random()*4).toFixed(1)}°`;
-    document.getElementById('sensors').textContent=`УФ: ${uv} | Ёмк: ${cap}`;
-    log(`[${new Date().toLocaleTimeString()}] Тилт/Бак/Датчики обновлены`)
-  },1000)
-}
-function log(t){const d=document.getElementById('log');d.innerHTML=`<div>${t}</div>`+d.innerHTML}
-</script></body></html>
+<!-- operator_ui_advanced.html -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>MAZUT-CAT | Advanced Control Center</title>
+    <script src="https://cdn.socket.io/4.0.0/socket.io.min.js"></script>
+    <style>
+        .emergency-panel {
+            background: #dc2626;
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 10px 0;
+            animation: pulse 1s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        .sensor-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin: 10px 0;
+        }
+        .sensor-card {
+            background: #1e293b;
+            padding: 15px;
+            border-radius: 6px;
+            text-align: center;
+        }
+        .warning { border-left: 4px solid #f59e0b; }
+        .critical { border-left: 4px solid #dc2626; }
+    </style>
+</head>
+<body>
+    <div id="app">
+        <h1>🌊 MAZUT-CAT Control Center</h1>
+        
+        <!-- Статус миссии -->
+        <div class="mission-status">
+            <h3>Миссия: <span id="mission-name">Сбор зоны A</span></h3>
+            <p>Прогресс: <span id="mission-progress">45%</span> | 
+               Точек пройдено: <span id="waypoints-done">12</span>/<span id="waypoints-total">27</span></p>
+        </div>
+        
+        <!-- Экстренная панель -->
+        <div id="emergency-panel" class="emergency-panel" style="display:none;">
+            <h2>⚠️ АВАРИЙНАЯ СИТУАЦИЯ</h2>
+            <p id="emergency-reason">Причина: Обнаружены люди в воде</p>
+            <button onclick="acknowledgeEmergency()">Подтвердить</button>
+            <button onclick="overrideEmergency()">Принудительно продолжить</button>
+        </div>
+        
+        <!-- Датчики в реальном времени -->
+        <div class="sensor-grid">
+            <div class="sensor-card">
+                <h4>📍 GPS</h4>
+                <p id="gps-coords">44.1023, 39.0987</p>
+                <p>Точность: <span id="gps-accuracy">2.1</span> м</p>
+            </div>
+            <div class="sensor-card">
+                <h4>🧭 Курс</h4>
+                <p id="heading">127°</p>
+                <p>Скорость: <span id="speed">1.2</span> км/ч</p>
+            </div>
+            <div class="sensor-card">
+                <h4>🔋 Батарея</h4>
+                <p id="battery">78%</p>
+                <p>24.3V | 12.5A</p>
+            </div>
+            <div class="sensor-card">
+                <h4>📏 Препятствия</h4>
+                <p>Перед: <span id="obs-front">8.5</span> м</p>
+                <p>Лево: <span id="obs-left">12.3</span> м</p>
+            </div>
+            <div class="sensor-card">
+                <h4>🌊 Глубина</h4>
+                <p id="depth">2.4 м</p>
+                <p id="depth-status">✓ Безопасно</p>
+            </div>
+            <div class="sensor-card">
+                <h4>🛢️ Бак мазута</h4>
+                <p id="tank-level">62%</p>
+                <p>~93 л / 150 л</p>
+            </div>
+        </div>
+        
+        <!-- Карта с маршрутом -->
+        <div id="map" style="height: 400px; margin: 20px 0;"></div>
+        
+        <!-- Управление -->
+        <div class="controls">
+            <button onclick="startMission()" class="btn-primary">🚀 Старт миссии</button>
+            <button onclick="pauseMission()" class="btn-warning">⏸️ Пауза</button>
+            <button onclick="emergencyStop()" class="btn-danger">🛑 Аварийный стоп</button>
+            <button onclick="returnToBase()" class="btn-info">🏠 Возврат на базу</button>
+        </div>
+        
+        <!-- Лог событий -->
+        <div id="event-log" style="height: 200px; overflow-y: auto; background: #0f172a; padding: 10px;">
+            <!-- События добавляются динамически -->
+        </div>
+    </div>
+    
+    <script>
+        // WebSocket соединение
+        const socket = io('ws://mazut-cat.local:8765');
+        
+        // Получение телеметрии
+        socket.on('telemetry', (data) => {
+            updateDisplay(data);
+        });
+        
+        // Аварийные события
+        socket.on('emergency', (data) => {
+            document.getElementById('emergency-panel').style.display = 'block';
+            document.getElementById('emergency-reason').textContent = 
+                `Причина: ${data.reason}`;
+            playAlarmSound();
+        });
+        
+        function emergencyStop() {
+            socket.emit('command', { type: 'EMERGENCY_STOP' });
+            logEvent('🛑 Аварийная остановка отправлена');
+        }
+        
+        function updateDisplay(data) {
+            document.getElementById('gps-coords').textContent = 
+                `${data.gps.lat.toFixed(4)}, ${data.gps.lon.toFixed(4)}`;
+            document.getElementById('battery').textContent = 
+                `${data.battery.percent}%`;
+            // ... остальные обновления
+        }
+        
+        function logEvent(message) {
+            const log = document.getElementById('event-log');
+            const entry = document.createElement('div');
+            entry.textContent = `[${new Date().toLocaleTimeString()}] ${message}`;
+            log.insertBefore(entry, log.firstChild);
+        }
+    </script>
+</body>
+</html>
