@@ -930,6 +930,129 @@
             font-size: 16px;
         }
 
+        /* Demo Section */
+        .demo {
+            padding: 100px 0;
+            background: var(--white);
+        }
+
+        .demo-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .demo-text h2 {
+            font-size: 42px;
+            font-weight: 800;
+            color: var(--dark);
+            margin-bottom: 20px;
+            line-height: 1.1;
+        }
+
+        .demo-text p {
+            font-size: 18px;
+            color: var(--text-light);
+            margin-bottom: 30px;
+            line-height: 1.7;
+        }
+
+        .demo-features {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+
+        .demo-features li {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 20px;
+            color: var(--dark);
+            font-size: 16px;
+        }
+
+        .demo-features li::before {
+            content: '🎮';
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+
+        .demo-visual {
+            background: linear-gradient(135deg, var(--light), #e0f2fe);
+            border-radius: 30px;
+            padding: 40px;
+            border: 2px solid rgba(14, 165, 233, 0.2);
+            position: relative;
+        }
+
+        .demo-mockup {
+            background: var(--dark-light);
+            border-radius: 15px;
+            padding: 30px;
+            position: relative;
+            border: 2px solid rgba(14, 165, 233, 0.3);
+        }
+
+        .demo-mockup::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 6px;
+            background: var(--primary);
+            border-radius: 3px;
+        }
+
+        .demo-screen {
+            background: var(--dark);
+            border-radius: 10px;
+            padding: 20px;
+            min-height: 250px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .demo-screen-icon {
+            font-size: 60px;
+            margin-bottom: 15px;
+        }
+
+        .demo-screen-text {
+            color: var(--white);
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .demo-screen-subtext {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 14px;
+        }
+
+        .demo-button {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--white);
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            display: inline-block;
+            transition: transform 0.3s, box-shadow 0.3s;
+            margin-top: 20px;
+        }
+
+        .demo-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(14, 165, 233, 0.3);
+        }
+
         /* Contact Section */
         .contact {
             padding: 100px 0;
@@ -1598,6 +1721,7 @@
                         <li><a href="#waste">Сбор мусора</a></li>
                         <li><a href="#comparison">Сравнение</a></li>
                         <li><a href="#video">Видео</a></li>
+                        <li><a href="#demo">Демо</a></li>
                         <li><a href="#contact">Контакты</a></li>
                         <li><a href="#support">Поддержать</a></li>
                     </ul>
@@ -1625,6 +1749,7 @@
         <a href="#waste" onclick="toggleMobileMenu()">Сбор мусора</a>
         <a href="#comparison" onclick="toggleMobileMenu()">Сравнение</a>
         <a href="#video" onclick="toggleMobileMenu()">Видео</a>
+        <a href="#demo" onclick="toggleMobileMenu()">Демо</a>
         <a href="#contact" onclick="toggleMobileMenu()">Контакты</a>
         <a href="#support" onclick="toggleMobileMenu()">Поддержать</a>
     </div>
@@ -2158,6 +2283,39 @@
                     <div class="video-placeholder-icon">🎬</div>
                     <h3>Видео в разработке</h3>
                     <p>Мы готовим видео-презентацию проекта. Скоро здесь появится демонстрация работы MAZUT-CAT.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Demo Section -->
+    <section class="demo" id="demo">
+        <div class="container">
+            <div class="demo-content">
+                <div class="demo-text">
+                    <h2>Попробуйте интерфейс оператора</h2>
+                    <p>Оцените возможности системы управления MAZUT-CAT в интерактивном демо-режиме. Веб-интерфейс оператора показывает все параметры катамарана в реальном времени: GPS, батарею, уровень мазута, статус моторов и систему безопасного слива.</p>
+
+                    <ul class="demo-features">
+                        <li>Мониторинг всех датчиков в реальном времени (GPS, батарея, глубина, температура)</li>
+                        <li>Статус моторов: тяга, ток, температура для каждого мотора</li>
+                        <li>Система безопасного слива: статус клапана, насоса, катушки, давления</li>
+                        <li>Управление миссией: старт, пауза, аварийный стоп, возврат на базу</li>
+                        <li>Лог событий с цветовой индикацией и аварийная панель</li>
+                        <li>Статус соединения LoRa (RSSI) и RC-каналов</li>
+                    </ul>
+
+                    <a href="../../03_RAZRABOTKA/software/operator_ui.html" target="_blank" class="demo-button">🎮 Открыть демо-интерфейс</a>
+                </div>
+
+                <div class="demo-visual">
+                    <div class="demo-mockup">
+                        <div class="demo-screen">
+                            <div class="demo-screen-icon">🖥️</div>
+                            <div class="demo-screen-text">Интерфейс оператора</div>
+                            <div class="demo-screen-subtext">Демо-версия v5.0</div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>

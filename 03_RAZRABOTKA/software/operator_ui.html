@@ -1,144 +1,842 @@
-<!-- operator_ui_advanced.html -->
 <!DOCTYPE html>
-<html>
+<html lang="ru">
 <head>
-    <title>MAZUT-CAT | Advanced Control Center</title>
-    <script src="https://cdn.socket.io/4.0.0/socket.io.min.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAZUT-CAT v5.0 | Пульт оператора</title>
     <style>
-        .emergency-panel {
-            background: #dc2626;
-            color: white;
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0a0e14;
+            color: #e2e8f0;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
             padding: 20px;
-            border-radius: 8px;
-            margin: 10px 0;
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #1e3a5f 0%, #0d1b2a 100%);
+            border-radius: 12px;
+            margin-bottom: 20px;
+            border: 2px solid #3b82f6;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            color: #60a5fa;
+        }
+
+        .header-info {
+            display: flex;
+            gap: 30px;
+            font-size: 14px;
+        }
+
+        .header-info span {
+            color: #94a3b8;
+        }
+
+        .header-info strong {
+            color: #e2e8f0;
+        }
+
+        /* Emergency Panel */
+        .emergency-panel {
+            background: linear-gradient(135deg, #dc2626 0%, #7f1d1d 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            display: none;
             animation: pulse 1s infinite;
+            border: 3px solid #fca5a5;
         }
+
+        .emergency-panel.active {
+            display: block;
+        }
+
         @keyframes pulse {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.7; }
+            0%, 100% { opacity: 1; box-shadow: 0 0 20px rgba(220, 38, 38, 0.5); }
+            50% { opacity: 0.8; box-shadow: 0 0 40px rgba(220, 38, 38, 0.8); }
         }
+
+        .emergency-panel h2 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .emergency-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .emergency-actions button {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .btn-ack {
+            background: #22c55e;
+            color: white;
+        }
+
+        .btn-override {
+            background: #f59e0b;
+            color: white;
+        }
+
+        /* Main Grid */
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .panel {
+            background: #1e293b;
+            border-radius: 12px;
+            padding: 20px;
+            border: 1px solid #334155;
+        }
+
+        .panel h3 {
+            color: #60a5fa;
+            margin-bottom: 15px;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Video Feed */
+        .video-container {
+            position: relative;
+            background: #000;
+            border-radius: 8px;
+            overflow: hidden;
+            aspect-ratio: 16/9;
+        }
+
+        .video-placeholder {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            color: #64748b;
+            font-size: 18px;
+        }
+
+        .video-overlay {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: rgba(0, 0, 0, 0.7);
+            color: #22c55e;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+        }
+
+        .video-overlay.recording {
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        /* Sensor Grid */
         .sensor-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 10px;
-            margin: 10px 0;
+            gap: 15px;
         }
+
         .sensor-card {
-            background: #1e293b;
+            background: #0f172a;
             padding: 15px;
-            border-radius: 6px;
+            border-radius: 8px;
             text-align: center;
+            border: 1px solid #334155;
+            transition: all 0.3s;
         }
-        .warning { border-left: 4px solid #f59e0b; }
-        .critical { border-left: 4px solid #dc2626; }
+
+        .sensor-card:hover {
+            border-color: #3b82f6;
+        }
+
+        .sensor-card h4 {
+            font-size: 14px;
+            color: #94a3b8;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+
+        .sensor-value {
+            font-size: 24px;
+            font-weight: bold;
+            color: #e2e8f0;
+            margin-bottom: 5px;
+        }
+
+        .sensor-unit {
+            font-size: 14px;
+            color: #64748b;
+        }
+
+        .sensor-card.warning {
+            border-left: 4px solid #f59e0b;
+            background: rgba(245, 158, 11, 0.1);
+        }
+
+        .sensor-card.critical {
+            border-left: 4px solid #dc2626;
+            background: rgba(220, 38, 38, 0.1);
+        }
+
+        .sensor-card.ok {
+            border-left: 4px solid #22c55e;
+        }
+
+        /* Motor Status */
+        .motor-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .motor-card {
+            background: #0f172a;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #334155;
+        }
+
+        .motor-card h4 {
+            color: #60a5fa;
+            margin-bottom: 10px;
+        }
+
+        .motor-status {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+        }
+
+        .motor-bar {
+            height: 8px;
+            background: #334155;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+
+        .motor-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #22c55e, #16a34a);
+            transition: width 0.3s;
+        }
+
+        /* Drain System */
+        .drain-system {
+            background: #0f172a;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #334155;
+            margin-top: 15px;
+        }
+
+        .drain-status {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .drain-item {
+            text-align: center;
+            padding: 10px;
+            background: #1e293b;
+            border-radius: 6px;
+        }
+
+        .drain-item.active {
+            background: rgba(34, 197, 94, 0.2);
+            border: 1px solid #22c55e;
+        }
+
+        .drain-item.inactive {
+            background: rgba(239, 68, 68, 0.2);
+            border: 1px solid #ef4444;
+        }
+
+        /* Controls */
+        .controls {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .control-btn {
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+            color: white;
+        }
+
+        .btn-warning {
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            color: white;
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+            color: white;
+        }
+
+        .btn-info {
+            background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);
+            color: white;
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+            color: white;
+        }
+
+        .control-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .control-btn:active {
+            transform: translateY(0);
+        }
+
+        /* Event Log */
+        .event-log {
+            background: #0f172a;
+            border-radius: 12px;
+            padding: 15px;
+            height: 200px;
+            overflow-y: auto;
+            border: 1px solid #334155;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+        }
+
+        .event-log-entry {
+            padding: 5px 0;
+            border-bottom: 1px solid #1e293b;
+            display: flex;
+            gap: 10px;
+        }
+
+        .event-time {
+            color: #64748b;
+        }
+
+        .event-message {
+            color: #e2e8f0;
+        }
+
+        .event-error {
+            color: #ef4444;
+        }
+
+        .event-warning {
+            color: #f59e0b;
+        }
+
+        .event-success {
+            color: #22c55e;
+        }
+
+        /* Connection Status */
+        .connection-status {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: bold;
+            z-index: 1000;
+        }
+
+        .connection-status.connected {
+            background: #22c55e;
+            color: white;
+        }
+
+        .connection-status.disconnected {
+            background: #dc2626;
+            color: white;
+            animation: pulse 1s infinite;
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .sensor-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .controls {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
     </style>
 </head>
 <body>
-    <div id="app">
-        <h1>🌊 MAZUT-CAT Control Center</h1>
-        
-        <!-- Статус миссии -->
-        <div class="mission-status">
-            <h3>Миссия: <span id="mission-name">Сбор зоны A</span></h3>
-            <p>Прогресс: <span id="mission-progress">45%</span> | 
-               Точек пройдено: <span id="waypoints-done">12</span>/<span id="waypoints-total">27</span></p>
+    <div class="connection-status connected" id="connection-status">
+        🟢 Подключено (LoRa 433 МГц)
+    </div>
+
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div>
+                <h1>🌊 MAZUT-CAT v5.0 | Пульт оператора</h1>
+                <div class="header-info">
+                    <span>Вариант 5: <strong>Система безопасного слива</strong></span>
+                    <span>RC-пульт: <strong>FlySky FS-i6X</strong></span>
+                    <span>Связь: <strong>LoRa 433 МГц (до 500 м)</strong></span>
+                </div>
+            </div>
+            <div class="header-info">
+                <span>Время: <strong id="current-time">--:--:--</strong></span>
+                <span>Наработка: <strong id="runtime">00:00:00</strong></span>
+            </div>
         </div>
-        
-        <!-- Экстренная панель -->
-        <div id="emergency-panel" class="emergency-panel" style="display:none;">
+
+        <!-- Emergency Panel -->
+        <div class="emergency-panel" id="emergency-panel">
             <h2>⚠️ АВАРИЙНАЯ СИТУАЦИЯ</h2>
-            <p id="emergency-reason">Причина: Обнаружены люди в воде</p>
-            <button onclick="acknowledgeEmergency()">Подтвердить</button>
-            <button onclick="overrideEmergency()">Принудительно продолжить</button>
-        </div>
-        
-        <!-- Датчики в реальном времени -->
-        <div class="sensor-grid">
-            <div class="sensor-card">
-                <h4>📍 GPS</h4>
-                <p id="gps-coords">44.1023, 39.0987</p>
-                <p>Точность: <span id="gps-accuracy">2.1</span> м</p>
-            </div>
-            <div class="sensor-card">
-                <h4>🧭 Курс</h4>
-                <p id="heading">127°</p>
-                <p>Скорость: <span id="speed">1.2</span> км/ч</p>
-            </div>
-            <div class="sensor-card">
-                <h4>🔋 Батарея</h4>
-                <p id="battery">78%</p>
-                <p>24.3V | 12.5A</p>
-            </div>
-            <div class="sensor-card">
-                <h4>📏 Препятствия</h4>
-                <p>Перед: <span id="obs-front">8.5</span> м</p>
-                <p>Лево: <span id="obs-left">12.3</span> м</p>
-            </div>
-            <div class="sensor-card">
-                <h4>🌊 Глубина</h4>
-                <p id="depth">2.4 м</p>
-                <p id="depth-status">✓ Безопасно</p>
-            </div>
-            <div class="sensor-card">
-                <h4>🛢️ Бак мазута</h4>
-                <p id="tank-level">62%</p>
-                <p>~93 л / 150 л</p>
+            <p id="emergency-reason" style="font-size: 18px; margin-bottom: 10px;">Причина: Обнаружены люди в воде</p>
+            <p style="font-size: 14px; color: #fca5a5;">Рекомендуется немедленная остановка и оценка ситуации</p>
+            <div class="emergency-actions">
+                <button class="btn-ack" onclick="acknowledgeEmergency()">✓ Подтвердить</button>
+                <button class="btn-override" onclick="overrideEmergency()">⚠️ Принудительно продолжить</button>
+                <button onclick="emergencyStop()" style="background: #7f1d1d; color: white; padding: 12px 24px; border: none; border-radius: 8px; font-size: 16px; cursor: pointer; font-weight: bold;">🛑 АВАРИЙНЫЙ СТОП</button>
             </div>
         </div>
-        
-        <!-- Карта с маршрутом -->
-        <div id="map" style="height: 400px; margin: 20px 0;"></div>
-        
-        <!-- Управление -->
-        <div class="controls">
-            <button onclick="startMission()" class="btn-primary">🚀 Старт миссии</button>
-            <button onclick="pauseMission()" class="btn-warning">⏸️ Пауза</button>
-            <button onclick="emergencyStop()" class="btn-danger">🛑 Аварийный стоп</button>
-            <button onclick="returnToBase()" class="btn-info">🏠 Возврат на базу</button>
+
+        <!-- Main Grid -->
+        <div class="main-grid">
+            <!-- Left Column: Video + Sensors -->
+            <div>
+                <div class="panel" style="margin-bottom: 20px;">
+                    <h3>📹 Видеопоток (Камера с ночным зрением)</h3>
+                    <div class="video-container">
+                        <div class="video-placeholder">
+                            <div style="text-align: center;">
+                                <div style="font-size: 48px; margin-bottom: 10px;">📷</div>
+                                <div>Ожидание сигнала...</div>
+                                <div style="font-size: 12px; margin-top: 5px; color: #475569;">Starvis сенсор, 1080p, цветная ночь</div>
+                            </div>
+                        </div>
+                        <div class="video-overlay recording">● REC</div>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <h3>📊 Датчики в реальном времени</h3>
+                    <div class="sensor-grid">
+                        <div class="sensor-card ok">
+                            <h4>📍 GPS</h4>
+                            <div class="sensor-value" id="gps-coords">44.1023, 39.0987</div>
+                            <div class="sensor-unit">Точность: <span id="gps-accuracy">2.1</span> м</div>
+                        </div>
+                        <div class="sensor-card ok">
+                            <h4>🧭 Курс/Скорость</h4>
+                            <div class="sensor-value"><span id="heading">127</span>°</div>
+                            <div class="sensor-unit"><span id="speed">1.2</span> км/ч</div>
+                        </div>
+                        <div class="sensor-card ok">
+                            <h4>🔋 Батарея LiFePO4</h4>
+                            <div class="sensor-value" id="battery">78%</div>
+                            <div class="sensor-unit">24.3V | 12.5A | 4.2 кВт·ч</div>
+                        </div>
+                        <div class="sensor-card ok">
+                            <h4>🛢️ Бак мазута #1</h4>
+                            <div class="sensor-value" id="tank1-level">62%</div>
+                            <div class="sensor-unit">~93 л / 150 л</div>
+                        </div>
+                        <div class="sensor-card ok">
+                            <h4>🛢️ Бак мазута #2</h4>
+                            <div class="sensor-value" id="tank2-level">58%</div>
+                            <div class="sensor-unit">~87 л / 150 л</div>
+                        </div>
+                        <div class="sensor-card ok">
+                            <h4>🌊 Глубина</h4>
+                            <div class="sensor-value" id="depth">2.4</div>
+                            <div class="sensor-unit">м ✓ Безопасно</div>
+                        </div>
+                        <div class="sensor-card ok">
+                            <h4>🌡️ Температура</h4>
+                            <div class="sensor-value" id="temperature">24.5</div>
+                            <div class="sensor-unit">°C (вода/мотор)</div>
+                        </div>
+                        <div class="sensor-card ok">
+                            <h4>📳 Вибрация</h4>
+                            <div class="sensor-value" id="vibration">Норма</div>
+                            <div class="sensor-unit">Уровень: 0.3g</div>
+                        </div>
+                        <div class="sensor-card ok">
+                            <h4>💧 Уровень воды</h4>
+                            <div class="sensor-value" id="water-level">0 мм</div>
+                            <div class="sensor-unit">✓ Сухо</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Motors + Drain + Controls -->
+            <div>
+                <div class="panel" style="margin-bottom: 20px;">
+                    <h3>⚙️ Статус моторов (2×Minn Kota 80 lbs)</h3>
+                    <div class="motor-grid">
+                        <div class="motor-card">
+                            <h4>🔧 Мотор #1 (Левый)</h4>
+                            <div class="motor-status">
+                                <span>Тяга:</span>
+                                <span id="motor1-thrust">65 lbs</span>
+                            </div>
+                            <div class="motor-status">
+                                <span>Ток:</span>
+                                <span id="motor1-current">45A</span>
+                            </div>
+                            <div class="motor-status">
+                                <span>Температура:</span>
+                                <span id="motor1-temp">42°C</span>
+                            </div>
+                            <div class="motor-bar">
+                                <div class="motor-bar-fill" id="motor1-bar" style="width: 65%;"></div>
+                            </div>
+                        </div>
+                        <div class="motor-card">
+                            <h4>🔧 Мотор #2 (Правый)</h4>
+                            <div class="motor-status">
+                                <span>Тяга:</span>
+                                <span id="motor2-thrust">65 lbs</span>
+                            </div>
+                            <div class="motor-status">
+                                <span>Ток:</span>
+                                <span id="motor2-current">45A</span>
+                            </div>
+                            <div class="motor-status">
+                                <span>Температура:</span>
+                                <span id="motor2-temp">43°C</span>
+                            </div>
+                            <div class="motor-bar">
+                                <div class="motor-bar-fill" id="motor2-bar" style="width: 65%;"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="drain-system">
+                        <h4>🚰 Система безопасного слива (Вариант 5)</h4>
+                        <div class="drain-status">
+                            <div class="drain-item active" id="valve-status">
+                                <div style="font-size: 24px;">🔀</div>
+                                <div style="font-size: 12px; margin-top: 5px;">3-ходовой клапан</div>
+                                <div style="font-size: 10px; color: #22c55e;">АКТИВЕН</div>
+                            </div>
+                            <div class="drain-item active" id="servo-status">
+                                <div style="font-size: 24px;">⚙️</div>
+                                <div style="font-size: 12px; margin-top: 5px;">Сервопривод</div>
+                                <div style="font-size: 10px; color: #22c55e;">180°</div>
+                            </div>
+                            <div class="drain-item active" id="pump-status">
+                                <div style="font-size: 24px;">💨</div>
+                                <div style="font-size: 12px; margin-top: 5px;">Насос НШ-15-24</div>
+                                <div style="font-size: 10px; color: #22c55e;">15 л/мин</div>
+                            </div>
+                            <div class="drain-item inactive" id="reel-status">
+                                <div style="font-size: 24px;">🎣</div>
+                                <div style="font-size: 12px; margin-top: 5px;">Катушка 50м</div>
+                                <div style="font-size: 10px; color: #ef4444;">НА БЕРЕГУ</div>
+                            </div>
+                        </div>
+                        <div style="margin-top: 15px; display: flex; justify-content: space-between;">
+                            <span>Давление в шланге:</span>
+                            <span id="pressure">2.1 бар</span>
+                        </div>
+                        <div style="margin-top: 5px; display: flex; justify-content: space-between;">
+                            <span>Соединение Camlock:</span>
+                            <span style="color: #22c55e;">✓ Подключено (DN40)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <h3>🎮 Управление</h3>
+                    <div class="controls">
+                        <button class="control-btn btn-primary" onclick="startMission()">🚀 Старт миссии</button>
+                        <button class="control-btn btn-warning" onclick="pauseMission()">⏸️ Пауза</button>
+                        <button class="control-btn btn-danger" onclick="emergencyStop()">🛑 Аварийный стоп</button>
+                        <button class="control-btn btn-info" onclick="returnToBase()">🏠 Возврат на базу</button>
+                        <button class="control-btn btn-success" onclick="startDrain()">🚰 Начать слив</button>
+                        <button class="control-btn btn-warning" onclick="stopDrain()">⏹️ Остановить слив</button>
+                        <button class="control-btn btn-info" onclick="toggleLights()">💡 Прожекторы</button>
+                        <button class="control-btn btn-warning" onclick="toggleBeacon()">🔺 Маяк</button>
+                    </div>
+
+                    <div style="margin-top: 20px;">
+                        <h4 style="color: #60a5fa; margin-bottom: 10px; font-size: 16px;">📡 RC-каналы (FlySky FS-i6X)</h4>
+                        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;">
+                            <div style="background: #0f172a; padding: 10px; border-radius: 6px; border: 1px solid #334155;">
+                                <span style="color: #64748b; font-size: 12px;">CH1 (Газ):</span>
+                                <span style="float: right; color: #e2e8f0; font-weight: bold;" id="ch1">1275</span>
+                            </div>
+                            <div style="background: #0f172a; padding: 10px; border-radius: 6px; border: 1px solid #334155;">
+                                <span style="color: #64748b; font-size: 12px;">CH2 (Руль):</span>
+                                <span style="float: right; color: #e2e8f0; font-weight: bold;" id="ch2">1300</span>
+                            </div>
+                            <div style="background: #0f172a; padding: 10px; border-radius: 6px; border: 1px solid #334155;">
+                                <span style="color: #64748b; font-size: 12px;">CH3 (Насос):</span>
+                                <span style="float: right; color: #e2e8f0; font-weight: bold;" id="ch3">1000</span>
+                            </div>
+                            <div style="background: #0f172a; padding: 10px; border-radius: 6px; border: 1px solid #334155;">
+                                <span style="color: #64748b; font-size: 12px;">CH4 (Клапан):</span>
+                                <span style="float: right; color: #e2e8f0; font-weight: bold;" id="ch4">1500</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
-        
-        <!-- Лог событий -->
-        <div id="event-log" style="height: 200px; overflow-y: auto; background: #0f172a; padding: 10px;">
-            <!-- События добавляются динамически -->
+
+        <!-- Event Log -->
+        <div class="panel">
+            <h3>📋 Лог событий</h3>
+            <div class="event-log" id="event-log">
+                <div class="event-log-entry">
+                    <span class="event-time">14:32:15</span>
+                    <span class="event-message event-success">✓ Система инициализирована успешно</span>
+                </div>
+                <div class="event-log-entry">
+                    <span class="event-time">14:32:16</span>
+                    <span class="event-message">📡 LoRa соединение установлено (RSSI: -45 dBm)</span>
+                </div>
+                <div class="event-log-entry">
+                    <span class="event-time">14:32:17</span>
+                    <span class="event-message">🔋 Батарея: 78% | 24.3V</span>
+                </div>
+                <div class="event-log-entry">
+                    <span class="event-time">14:32:18</span>
+                    <span class="event-message">📍 GPS зафиксирован: 44.1023, 39.0987</span>
+                </div>
+                <div class="event-log-entry">
+                    <span class="event-time">14:32:19</span>
+                    <span class="event-message">⚙️ Моторы готовы к работе</span>
+                </div>
+                <div class="event-log-entry">
+                    <span class="event-time">14:32:20</span>
+                    <span class="event-message">🚰 Система слива в режиме ожидания</span>
+                </div>
+            </div>
         </div>
     </div>
-    
+
     <script>
-        // WebSocket соединение
-        const socket = io('ws://mazut-cat.local:8765');
-        
-        // Получение телеметрии
-        socket.on('telemetry', (data) => {
-            updateDisplay(data);
-        });
-        
-        // Аварийные события
-        socket.on('emergency', (data) => {
-            document.getElementById('emergency-panel').style.display = 'block';
-            document.getElementById('emergency-reason').textContent = 
-                `Причина: ${data.reason}`;
-            playAlarmSound();
-        });
-        
+        // Демо-режим: симуляция данных
+        let runtime = 0;
+        let isRecording = true;
+        let isMissionActive = false;
+
+        // Обновление времени
+        function updateTime() {
+            const now = new Date();
+            document.getElementById('current-time').textContent = now.toLocaleTimeString('ru-RU');
+            
+            // Наработка
+            runtime++;
+            const hours = Math.floor(runtime / 3600).toString().padStart(2, '0');
+            const minutes = Math.floor((runtime % 3600) / 60).toString().padStart(2, '0');
+            const seconds = (runtime % 60).toString().padStart(2, '0');
+            document.getElementById('runtime').textContent = `${hours}:${minutes}:${seconds}`;
+        }
+
+        // Симуляция телеметрии
+        function simulateTelemetry() {
+            // GPS
+            const lat = 44.1023 + (Math.random() - 0.5) * 0.0001;
+            const lon = 39.0987 + (Math.random() - 0.5) * 0.0001;
+            document.getElementById('gps-coords').textContent = `${lat.toFixed(4)}, ${lon.toFixed(4)}`;
+            document.getElementById('gps-accuracy').textContent = (1.5 + Math.random() * 1).toFixed(1);
+
+            // Курс
+            document.getElementById('heading').textContent = Math.floor(120 + Math.random() * 20);
+            document.getElementById('speed').textContent = (1.0 + Math.random() * 0.5).toFixed(1);
+
+            // Батарея
+            const battery = 78 - (runtime / 3600) * 0.5;
+            document.getElementById('battery').textContent = battery.toFixed(0) + '%';
+
+            // Баки
+            const tank1 = 62 - (runtime / 600) * Math.random();
+            const tank2 = 58 - (runtime / 600) * Math.random();
+            document.getElementById('tank1-level').textContent = tank1.toFixed(0) + '%';
+            document.getElementById('tank2-level').textContent = tank2.toFixed(0) + '%';
+
+            // Глубина
+            document.getElementById('depth').textContent = (2.0 + Math.random() * 1).toFixed(1);
+
+            // Температура
+            document.getElementById('temperature').textContent = (24 + Math.random() * 2).toFixed(1);
+
+            // Вибрация
+            const vib = Math.random();
+            document.getElementById('vibration').textContent = vib > 0.7 ? 'Внимание' : 'Норма';
+
+            // Давление
+            document.getElementById('pressure').textContent = (2.0 + Math.random() * 0.5).toFixed(1) + ' бар';
+
+            // RC-каналы
+            document.getElementById('ch1').textContent = Math.floor(1200 + Math.random() * 200);
+            document.getElementById('ch2').textContent = Math.floor(1200 + Math.random() * 200);
+            document.getElementById('ch3').textContent = Math.floor(1000 + Math.random() * 200);
+            document.getElementById('ch4').textContent = Math.floor(1400 + Math.random() * 200);
+
+            // Моторы
+            const thrust = isMissionActive ? 65 + Math.random() * 15 : 0;
+            document.getElementById('motor1-thrust').textContent = thrust.toFixed(0) + ' lbs';
+            document.getElementById('motor2-thrust').textContent = thrust.toFixed(0) + ' lbs';
+            document.getElementById('motor1-current').textContent = (thrust * 0.7).toFixed(0) + 'A';
+            document.getElementById('motor2-current').textContent = (thrust * 0.7).toFixed(0) + 'A';
+            document.getElementById('motor1-bar').style.width = (thrust / 80 * 100) + '%';
+            document.getElementById('motor2-bar').style.width = (thrust / 80 * 100) + '%';
+        }
+
+        // Функции управления
+        function startMission() {
+            isMissionActive = true;
+            logEvent('🚀 Миссия запущена', 'success');
+        }
+
+        function pauseMission() {
+            isMissionActive = false;
+            logEvent('⏸️ Миссия приостановлена', 'warning');
+        }
+
         function emergencyStop() {
-            socket.emit('command', { type: 'EMERGENCY_STOP' });
-            logEvent('🛑 Аварийная остановка отправлена');
+            isMissionActive = false;
+            logEvent('🛑 АВАРИЙНЫЙ СТОП активирован', 'error');
+            document.getElementById('emergency-panel').classList.add('active');
+            document.getElementById('emergency-reason').textContent = 'Ручная остановка оператором';
         }
-        
-        function updateDisplay(data) {
-            document.getElementById('gps-coords').textContent = 
-                `${data.gps.lat.toFixed(4)}, ${data.gps.lon.toFixed(4)}`;
-            document.getElementById('battery').textContent = 
-                `${data.battery.percent}%`;
-            // ... остальные обновления
+
+        function returnToBase() {
+            isMissionActive = true;
+            logEvent('🏠 Возврат на базу', 'info');
         }
-        
-        function logEvent(message) {
+
+        function startDrain() {
+            logEvent('🚰 Начало слива мазута', 'info');
+            document.getElementById('reel-status').classList.remove('inactive');
+            document.getElementById('reel-status').classList.add('active');
+            document.getElementById('reel-status').querySelector('div:last-child').textContent = 'РАЗМОТАН 25м';
+            document.getElementById('reel-status').querySelector('div:last-child').style.color = '#22c55e';
+        }
+
+        function stopDrain() {
+            logEvent('⏹️ Слив остановлен', 'warning');
+            document.getElementById('reel-status').classList.remove('active');
+            document.getElementById('reel-status').classList.add('inactive');
+            document.getElementById('reel-status').querySelector('div:last-child').textContent = 'НА БЕРЕГУ';
+            document.getElementById('reel-status').querySelector('div:last-child').style.color = '#ef4444';
+        }
+
+        function toggleLights() {
+            logEvent('💡 Прожекторы переключены', 'info');
+        }
+
+        function toggleBeacon() {
+            logEvent('🔺 Маяк переключен', 'info');
+        }
+
+        function acknowledgeEmergency() {
+            document.getElementById('emergency-panel').classList.remove('active');
+            logEvent('✓ Аварийная ситуация подтверждена', 'success');
+        }
+
+        function overrideEmergency() {
+            document.getElementById('emergency-panel').classList.remove('active');
+            logEvent('⚠️ Принудительное продолжение', 'warning');
+        }
+
+        // Лог событий
+        function logEvent(message, type = 'normal') {
             const log = document.getElementById('event-log');
             const entry = document.createElement('div');
-            entry.textContent = `[${new Date().toLocaleTimeString()}] ${message}`;
+            entry.className = 'event-log-entry';
+            
+            const time = new Date().toLocaleTimeString('ru-RU');
+            let typeClass = '';
+            if (type === 'error') typeClass = 'event-error';
+            else if (type === 'warning') typeClass = 'event-warning';
+            else if (type === 'success') typeClass = 'event-success';
+            else if (type === 'info') typeClass = 'event-message';
+            
+            entry.innerHTML = `<span class="event-time">${time}</span><span class="${typeClass}">${message}</span>`;
             log.insertBefore(entry, log.firstChild);
         }
+
+        // Запуск симуляции
+        setInterval(updateTime, 1000);
+        setInterval(simulateTelemetry, 2000);
+
+        // Инициализация
+        updateTime();
+        logEvent('🖥️ Интерфейс оператора загружен', 'success');
     </script>
 </body>
 </html>
